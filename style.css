@@ -1,88 +1,88 @@
-body{
-    background-color: hsl(19, 100%, 96%);
-    font-family: Georgia, 'Times New Roman', Times, serif;
-}
-
-/* Make all product cards the same height */
-.card {
-  height: 35%;
-  transition: transform 0.2s;
-}
-
-/* Add hover effect to product cards */
-.card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-}
-
-/* Make product images consistent */
-.card-img-top {
-  height: 200px;
-  object-fit: cover;
-}
-
-/* Style quantity controls */
-.qty-controls {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
-
-.qty-controls button {
-  width: 30px;
-  height: 30px;
-  padding: 0;
-}
-
-.qty-controls input {
-  width: 50px;
-  text-align: center;
-}
-
-/* Print styles for receipt */
-@media print {
-  body * {
-    visibility: hidden;
+  body{
+      background-color: hsl(19, 100%, 96%);
+      font-family: Georgia, 'Times New Roman', Times, serif;
   }
 
-  #receiptContent,
-  #receiptContent * {
-    visibility: visible;
+  /* all product cards the same height */
+  .card {
+    height: 35%;
+    transition: transform 0.2s;
   }
 
-  #receiptContent {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
+  /* hover effect to product cards */
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
   }
 
-  .modal-footer {
-    display: none;
+  /* product images consistent */
+  .card-img-top {
+    height: 200px;
+    object-fit: cover;
   }
-}
 
-/* Spacing improvements */
-.table th,
-.table td {
-  vertical-align: middle;
-}
+  /* quantity controls */
+  .qty-controls {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
 
-/* Receipt styling */
-.receipt-header {
-  text-align: center;
-  margin-bottom: 20px;
-}
+  .qty-controls button {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+  }
 
-.receipt-line {
-  border-bottom: 1px dashed #ccc;
-  margin: 10px 0;
-}
+  .qty-controls input {
+    width: 50px;
+    text-align: center;
+  }
 
-#card-checkout {
-  height: 50%;
-}
+  /* Print styles for receipt */
+  @media print {
+    body * {
+      visibility: hidden;
+    }
 
-#card-summary {
-  height: 25%;
-}
+    #receiptContent,
+    #receiptContent * {
+      visibility: visible;
+    }
+
+    #receiptContent {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+    }
+
+    .modal-footer {
+      display: none;
+    }
+  }
+
+  /* Spacing */
+  .table th,
+  .table td {
+    vertical-align: middle;
+  }
+
+  /* Receipt styling */
+  .receipt-header {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .receipt-line {
+    border-bottom: 1px dashed #ccc;
+    margin: 10px 0;
+  }
+
+  #card-checkout {
+    height: 50%;
+  }
+
+  #card-summary {
+    height: 25%;
+  }

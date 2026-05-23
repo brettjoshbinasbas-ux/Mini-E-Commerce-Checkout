@@ -1,9 +1,6 @@
-// ==========================================
-// STEP 1: PRODUCT DATA
-// ==========================================
+// PRODUCT DATA
 
-// This array holds all our products
-// Think of it as your store's inventory database
+// array that holds all products
 const products = [
     {
         id: 1,
@@ -49,17 +46,12 @@ const products = [
     }
 ];
 
-// ==========================================
-// STEP 2: CART STATE (Your Shopping Cart Data)
-// ==========================================
+// CART STATE
 
-// This array will store items the user adds to cart
-// Each item will look like: {id: 1, name: "Mouse", price: 450, qty: 2}
+// store items the user adds to cart
 let cart = [];
 
-// ==========================================
-// STEP 3: RENDER PRODUCTS (Display Products on Page)
-// ==========================================
+// RENDER PRODUCTS (Display Products on Page)
 
 function renderProducts() {
     // Get the container where products will go
@@ -94,19 +86,17 @@ function renderProducts() {
     });
 }
 
-// ==========================================
-// STEP 4: ADD TO CART FUNCTION
-// ==========================================
+// ADD TO CART FUNCTION
 
 function addToCart(productId) {
-    // Find the product in our products array
+    // Find the product in products array
     const product = products.find(p => p.id === productId);
     
     // Check if product is already in cart
     const existingItem = cart.find(item => item.id === productId);
     
     if (existingItem) {
-        // Product exists, just increase quantity
+        // Product exists, increase quantity
         existingItem.qty += 1;
     } else {
         // Product doesn't exist, add it as new item
@@ -126,9 +116,7 @@ function addToCart(productId) {
     computeTotals();
 }
 
-// ==========================================
-// STEP 5: RENDER CART (Display Cart Items)
-// ==========================================
+// RENDER CART (Display Cart Items)
 
 function renderCart() {
     const cartBody = document.getElementById('cartTableBody');
@@ -173,9 +161,7 @@ function renderCart() {
     });
 }
 
-// ==========================================
-// STEP 6: UPDATE QUANTITY
-// ==========================================
+// UPDATE QUANTITY
 
 function updateQty(productId, newQty) {
     // Validate: quantity must be at least 1
@@ -197,9 +183,7 @@ function updateQty(productId, newQty) {
     }
 }
 
-// ==========================================
-// STEP 7: REMOVE ITEM FROM CART
-// ==========================================
+// REMOVE ITEM FROM CART
 
 function removeItem(productId) {
     // Filter out the item with this ID
@@ -211,9 +195,7 @@ function removeItem(productId) {
     computeTotals();
 }
 
-// ==========================================
-// STEP 8: CLEAR ENTIRE CART
-// ==========================================
+// CLEAR ENTIRE CART
 
 function clearCart() {
     // Ask for confirmation
@@ -227,9 +209,7 @@ function clearCart() {
     }
 }
 
-// ==========================================
-// STEP 9: COMPUTE TOTALS (The Transactional Logic!)
-// ==========================================
+// COMPUTE TOTALS
 
 function computeTotals() {
     // SUBTOTAL: Sum of all (price × qty)
@@ -270,9 +250,7 @@ function computeTotals() {
     window.orderTotals = { subtotal, discount, tax, shipping, grandTotal };
 }
 
-// ==========================================
-// STEP 10: TOGGLE ADDRESS FIELD
-// ==========================================
+// TOGGLE ADDRESS FIELD
 
 function toggleAddressField() {
     const deliveryOption = document.getElementById('deliveryOption').value;
@@ -290,9 +268,7 @@ function toggleAddressField() {
     }
 }
 
-// ==========================================
 // STEP 11: FORM VALIDATION & CHECKOUT
-// ==========================================
 
 // Get the form element
 const checkoutForm = document.getElementById('checkoutForm');
@@ -320,9 +296,7 @@ checkoutForm.addEventListener('submit', function(event) {
     generateReceipt();
 });
 
-// ==========================================
-// STEP 12: GENERATE RECEIPT
-// ==========================================
+// GENERATE RECEIPT
 
 function generateReceipt() {
     // Generate unique Order ID
@@ -360,7 +334,7 @@ function generateReceipt() {
     // Build receipt HTML
     const receiptHTML = `
         <div class="receipt-header">
-            <h2>🛒 Mini Checkout System</h2>
+            <h2><i class="bi bi-cart4"></i> Mini Checkout System</h2>
             <p class="mb-0"><strong>Order ID:</strong> ${orderId}</p>
             <p><small>${dateStr} ${timeStr}</small></p>
         </div>
@@ -436,9 +410,7 @@ function generateReceipt() {
     computeTotals();
 }
 
-// ==========================================
-// STEP 13: INITIALIZE APP ON PAGE LOAD
-// ==========================================
+// INITIALIZE APP ON PAGE LOAD
 
 // When the page loads, display all products
 window.addEventListener('DOMContentLoaded', function() {
